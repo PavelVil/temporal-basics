@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: worker-service
+  temporal:
+    connection:
+      target: 127.0.0.1:7233
+    namespace: default
+    workers:
+      - name: ticket-worker
+        task-queue: TICKET_TASK_QUEUE
+    workers-auto-discovery:
+      packages:
+        - com.github.pavelvil.workerservice.workflow
+        - com.github.pavelvil.workerservice.activities
+
+app:
+  ticket-service:
+    url: http://localhost:8083/internal/tickets
